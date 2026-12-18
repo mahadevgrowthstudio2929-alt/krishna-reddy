@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061714">
+
+<title>Krishna Reddy | Cricket Analysis</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100svh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:12px;
+    background:
+    radial-gradient(circle at 15% 15%,rgba(0,255,170,.13),transparent 38%),
+    radial-gradient(circle at 90% 85%,rgba(0,130,255,.17),transparent 40%),
+    #050d12;
+    font-family:'Inter',sans-serif;
+    color:white;
+    overflow:hidden;
+}
+
+.card{
+    width:100%;
+    max-width:390px;
+    position:relative;
+    overflow:hidden;
+    padding:23px 21px 17px;
+    border-radius:25px;
+    background:linear-gradient(145deg,#102b29,#0a191e 55%,#101d2b);
+    border:1px solid rgba(0,255,190,.27);
+    box-shadow:
+    0 0 35px rgba(0,255,170,.10),
+    0 0 65px rgba(0,130,255,.09),
+    inset 0 0 25px rgba(255,255,255,.025);
+}
+
+.card:before{
+    content:"";
+    position:absolute;
+    width:220px;
+    height:220px;
+    top:-130px;
+    right:-80px;
+    background:#00ffae;
+    filter:blur(100px);
+    opacity:.17;
+}
+
+.top-line{
+    width:65px;
+    height:4px;
+    margin:0 auto 17px;
+    border-radius:20px;
+    background:linear-gradient(90deg,#00ffae,#008cff);
+    box-shadow:0 0 15px #00e6b0;
+}
+
+.logo-box{
+    width:91px;
+    height:91px;
+    margin:0 auto 13px;
+    padding:4px;
+    border-radius:23px;
+    background:linear-gradient(135deg,#00ffae,#008cff);
+    box-shadow:0 0 25px rgba(0,255,190,.28);
+}
+
+.logo-box img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    border-radius:19px;
+    background:#0a171b;
+}
+
+.tag{
+    display:table;
+    margin:0 auto 10px;
+    padding:6px 12px;
+    border:1px solid rgba(0,255,180,.3);
+    border-radius:30px;
+    color:#63ffd0;
+    background:rgba(0,255,180,.07);
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+h1{
+    text-align:center;
+    font-family:'Orbitron',sans-serif;
+    font-size:clamp(23px,7vw,30px);
+    font-weight:900;
+    letter-spacing:1px;
+    background:linear-gradient(90deg,#ffffff,#67ffd0,#69baff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:0 0 22px rgba(0,255,190,.12);
+}
+
+.subtitle{
+    margin-top:7px;
+    text-align:center;
+    font-size:11px;
+    color:#a9c5c5;
+    letter-spacing:1.8px;
+    font-weight:700;
+    text-transform:uppercase;
+}
+
+.divider{
+    height:1px;
+    margin:19px 0;
+    background:linear-gradient(90deg,transparent,#00eeb5,#168cff,transparent);
+    opacity:.65;
+}
+
+.section-title{
+    text-align:center;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:2px;
+    color:#7fffd6;
+    margin-bottom:13px;
+}
+
+.highlights{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.point{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:10px 12px;
+    border-radius:11px;
+    background:linear-gradient(100deg,rgba(0,255,180,.075),rgba(0,130,255,.075));
+    border:1px solid rgba(100,255,220,.11);
+    animation:glow 3s ease-in-out infinite alternate;
+}
+
+.point:nth-child(2){animation-delay:.5s;}
+.point:nth-child(3){animation-delay:1s;}
+.point:nth-child(4){animation-delay:1.5s;}
+
+.icon{
+    min-width:23px;
+    height:23px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:7px;
+    color:#061714;
+    font-size:13px;
+    font-weight:900;
+    background:linear-gradient(135deg,#00ffae,#65baff);
+    box-shadow:0 0 12px rgba(0,255,180,.3);
+}
+
+.point span:last-child{
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.3px;
+    color:#e5fff7;
+    text-shadow:0 0 9px rgba(0,255,180,.2);
+}
+
+@keyframes glow{
+    from{border-color:rgba(0,255,180,.09);}
+    to{border-color:rgba(0,150,255,.38);}
+}
+
+.join-btn{
+    width:100%;
+    margin-top:20px;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(100deg,#00e9a5,#00a9ff);
+    color:#041512;
+    font-family:'Orbitron',sans-serif;
+    font-size:13px;
+    font-weight:900;
+    letter-spacing:1.5px;
+    cursor:pointer;
+    box-shadow:0 0 22px rgba(0,255,180,.27);
+    transition:.25s;
+}
+
+.join-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 30px rgba(0,255,180,.45);
+}
+
+.note{
+    text-align:center;
+    font-size:9px;
+    color:#8da9a9;
+    margin-top:10px;
+}
+
+.footer{
+    margin-top:17px;
+    padding-top:12px;
+    border-top:1px solid rgba(255,255,255,.09);
+    text-align:center;
+}
+
+.footer p{
+    font-size:9px;
+    color:#91aaa9;
+    letter-spacing:.6px;
+}
+
+.footer strong{
+    color:#63ffd0;
+    font-weight:800;
+}
+
+.footer .agency{
+    margin-top:5px;
+    font-size:10px;
+    color:#d8f9ef;
+}
+
+@media(max-height:650px){
+    .card{
+        padding:15px 18px 12px;
+    }
+    .logo-box{
+        width:67px;
+        height:67px;
+        margin-bottom:8px;
+    }
+    .divider{
+        margin:12px 0;
+    }
+    .highlights{
+        gap:7px;
+    }
+    .point{
+        padding:8px 10px;
+    }
+    .join-btn{
+        margin-top:13px;
+        padding:12px;
+    }
+    .footer{
+        margin-top:11px;
+        padding-top:9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+    <div class="top-line"></div>
+
+    <div class="logo-box">
+        <img src="logo.png" alt="Krishna Reddy Logo">
+    </div>
+
+    <div class="tag">✦ OFFICIAL SPORTS COMMUNITY ✦</div>
+
+    <h1>KRISHNA REDDY</h1>
+
+    <p class="subtitle">Cricket Analysis & Insights</p>
+
+    <div class="divider"></div>
+
+    <div class="section-title">OUR APPROACH</div>
+
+    <div class="highlights">
+
+        <div class="point">
+            <div class="icon">✓</div>
+            <span>Detailed Cricket Match Analysis</span>
+        </div>
+
+        <div class="point">
+            <div class="icon">✓</div>
+            <span>Match Insights & Team Research</span>
+        </div>
+
+        <div class="point">
+            <div class="icon">✓</div>
+            <span>Pre-Match Updates & Reports</span>
+        </div>
+
+        <div class="point">
+            <div class="icon">✓</div>
+            <span>Focused Sports Analysis Community</span>
+        </div>
+
+    </div>
+
+    <button class="join-btn" id="joinBtn">
+        ✦ JOIN TELEGRAM CHANNEL →
+    </button>
+
+    <p class="note">
+        Independent sports analysis | Stay informed & play responsibly.
+    </p>
+
+    <div class="footer">
+        <p>POWERED BY</p>
+        <p class="agency"><strong>MAHADEV GROWTH STUDIO</strong></p>
+        <p>Ads managed by Mahadev Growth Studio</p>
+        <p style="margin-top:5px;">Telegram: <strong>@MGSAds</strong></p>
+    </div>
+
+</main>
+
+<script>
+const joinBtn = document.getElementById("joinBtn");
+
+joinBtn.addEventListener("click", function(){
+    window.open(
+        "https://t.me/+iXqVng44r5tiNDc1",
+        "_blank",
+        "noopener,noreferrer"
+    );
+});
+</script>
+
+</body>
+</html>
